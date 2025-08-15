@@ -5,6 +5,7 @@ from tabulate import tabulate
 from commands.date_report_command import DateReportCommand
 from commands.report_command import ReportCommand
 from models.log_data import load_log_data
+from utils.handler_for_many_file import processing_many_files
 
 
 def main():
@@ -16,7 +17,7 @@ def main():
     args = parser.parse_args()
 
     # Загрузка данных
-    log_data = load_log_data(args.file)
+    log_data = processing_many_files(args.file)
 
     # Создание отчета, если указано
     if args.report:

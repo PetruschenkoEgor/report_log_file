@@ -1,6 +1,7 @@
 from statistics import mean
 
 from commands.base_command import BaseCommand
+from utils.validator import validate_date
 
 
 class DateReportCommand(BaseCommand):
@@ -12,6 +13,7 @@ class DateReportCommand(BaseCommand):
 
     def get_stat_response_for_date(self, data: list[dict[str, int]], date: str) -> None:
         """Получаем уникальные эндпоинты и список запросов(время) по каждому за определенную дату."""
+        validate_date(date)
         for row in data:
             if row.get("@timestamp")[0:10] == date:
                 url = row.get("url")
