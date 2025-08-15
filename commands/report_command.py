@@ -1,10 +1,12 @@
-from statistics import mean, StatisticsError
+from statistics import StatisticsError, mean
 
 from commands.base_command import BaseCommand
 
 
 class ReportCommand(BaseCommand):
-    """Команда для создания отчета о log-файле(список эндпоинтов, количество запросов по каждому эндпоинту и среднее время ответа)."""
+    """Команда для создания отчета о log-файле(список эндпоинтов,
+    количество запросов по каждому эндпоинту и среднее время ответа)."""
+
     def __init__(self):
         self.endpoint_stat = {}
         self.url = []
@@ -35,10 +37,7 @@ class ReportCommand(BaseCommand):
                 dict_report = dict(handler=url, total=quantity_requests, avg_response_time=avg_time_response)
                 self.report.append(dict_report)
             except StatisticsError as e:
-                self.report.append({
-                    "handler": url,
-                    "total": quantity_requests,
-                    "avg_response_time": None,
-                    "error": str(e)
-                })
+                self.report.append(
+                    {"handler": url, "total": quantity_requests, "avg_response_time": None, "error": str(e)}
+                )
         return self.report
