@@ -1,6 +1,8 @@
 import argparse
 
 from tabulate import tabulate
+
+from commands.date_report_command import DateReportCommand
 from commands.report_command import ReportCommand
 from models.log_data import load_log_data
 
@@ -20,7 +22,14 @@ def main():
     if args.report:
         report = ReportCommand()
         report.get_stat_response(log_data)
-        result = report.get_report()
+        result = report.execute()
+        print(tabulate(result, headers="keys", tablefmt="grid"))
+
+    # Создание отчета, за определенную дату(формат: 2025-12-31)
+    if args.date:
+        report_for_date = DateReportCommand()
+        report_for_date.get_stat_response_for_date(log_data, args.date)
+        result = report_for_date.execute()
         print(tabulate(result, headers="keys", tablefmt="grid"))
 
 

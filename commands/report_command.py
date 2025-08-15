@@ -1,8 +1,9 @@
 from statistics import mean
-from typing import List, Dict
+
+from commands.base_command import BaseCommand
 
 
-class ReportCommand:
+class ReportCommand(BaseCommand):
     """Команда для создания отчета о log-файле(список эндпоинтов, количество запросов по каждому эндпоинту и среднее время ответа)."""
     def __init__(self):
         self.endpoint_stat = {}
@@ -21,7 +22,7 @@ class ReportCommand:
             if url not in self.url:
                 self.url.append(url)
 
-    def get_report(self) -> list[dict[str, int]]:
+    def execute(self) -> list[dict[str, int]]:
         """Вычисляем данные для отчета(количество запросов по каждому эндпоинту и среднее время ответа)."""
         for url in self.url:
             list_response_time = self.endpoint_stat.get(url)
