@@ -18,6 +18,9 @@ class ReportCommand(BaseCommand):
             try:
                 url = row.get("url")
                 response_time = row.get("response_time")
+                if not isinstance(response_time, (int, float)):
+                    continue
+
                 if url not in self.endpoint_stat:
                     self.endpoint_stat[url] = []
 
@@ -36,8 +39,6 @@ class ReportCommand(BaseCommand):
                 avg_time_response = round(mean(list_response_time), 3)
                 dict_report = dict(handler=url, total=quantity_requests, avg_response_time=avg_time_response)
                 self.report.append(dict_report)
-            except StatisticsError as e:
-                self.report.append(
-                    {"handler": url, "total": quantity_requests, "avg_response_time": None, "error": str(e)}
-                )
+            except (StatisticsError, TypeError):
+                continue
         return self.report

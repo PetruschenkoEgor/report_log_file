@@ -9,3 +9,9 @@ python -m main --file example1.log,example2.log --report average
 python -m main --file example2.log --date 2025-06-28
 
 ## Запуск тестов:
+- Запуск тестов отчета:
+python -m pytest tests/test_report.py
+- Запуск тестов отчета по указанной дате:
+python -m pytest tests/test_date_report.py
+- Запуск тестов загрузки данных из файла:
+python -m pytest tests/test_log_data.py
